@@ -1,13 +1,20 @@
-<!DOCTYPE html>
-<html>
-<body>
-  <form name="contacto" data-netlify="true" hidden>
-    <input name="nombre">
-    <input name="empresa">
-    <input type="email" name="correo">
-    <input name="telefono">
-    <select name="asunto"></select>
-    <textarea name="mensaje"></textarea>
-  </form>
-</body>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Formulario de contacto · QiA Consulting Group</title>
+  </head>
+  <body>
+    <form name="contacto" method="POST" data-netlify="true" data-netlify-honeypot="_honey" hidden>
+      <input type="hidden" name="form-name" value="contacto" />
+      <input type="text" name="_honey" />
+      <input type="text" name="nombre" />
+      <input type="text" name="empresa" />
+      <input type="email" name="correo" />
+      <input type="text" name="telefono" />
+      <input type="text" name="asunto" />
+      <textarea name="mensaje"></textarea>
+      <input type="checkbox" name="autorizacion_datos" value="si" />
+    </form>
+  </body>
 </html>

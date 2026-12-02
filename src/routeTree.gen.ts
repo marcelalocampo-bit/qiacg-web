@@ -11,9 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SobreNosotrosRouteImport } from './routes/sobre-nosotros'
 import { Route as ServiciosRouteImport } from './routes/servicios'
+import { Route as PublicacionesRouteImport } from './routes/publicaciones'
 import { Route as PreguntasFrecuentesRouteImport } from './routes/preguntas-frecuentes'
+import { Route as PoliticaDePrivacidadRouteImport } from './routes/politica-de-privacidad'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PublicacionesIndexRouteImport } from './routes/publicaciones.index'
+import { Route as PublicacionesSlugRouteImport } from './routes/publicaciones.$slug'
 
 const SobreNosotrosRoute = SobreNosotrosRouteImport.update({
   id: '/sobre-nosotros',
@@ -25,9 +29,19 @@ const ServiciosRoute = ServiciosRouteImport.update({
   path: '/servicios',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PublicacionesRoute = PublicacionesRouteImport.update({
+  id: '/publicaciones',
+  path: '/publicaciones',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PreguntasFrecuentesRoute = PreguntasFrecuentesRouteImport.update({
   id: '/preguntas-frecuentes',
   path: '/preguntas-frecuentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticaDePrivacidadRoute = PoliticaDePrivacidadRouteImport.update({
+  id: '/politica-de-privacidad',
+  path: '/politica-de-privacidad',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactoRoute = ContactoRouteImport.update({
@@ -40,57 +54,91 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PublicacionesIndexRoute = PublicacionesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PublicacionesRoute,
+} as any)
+const PublicacionesSlugRoute = PublicacionesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => PublicacionesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
+  '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/publicaciones': typeof PublicacionesRouteWithChildren
   '/servicios': typeof ServiciosRoute
   '/sobre-nosotros': typeof SobreNosotrosRoute
+  '/publicaciones/$slug': typeof PublicacionesSlugRoute
+  '/publicaciones/': typeof PublicacionesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
+  '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
   '/servicios': typeof ServiciosRoute
   '/sobre-nosotros': typeof SobreNosotrosRoute
+  '/publicaciones/$slug': typeof PublicacionesSlugRoute
+  '/publicaciones': typeof PublicacionesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
+  '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/publicaciones': typeof PublicacionesRouteWithChildren
   '/servicios': typeof ServiciosRoute
   '/sobre-nosotros': typeof SobreNosotrosRoute
+  '/publicaciones/$slug': typeof PublicacionesSlugRoute
+  '/publicaciones/': typeof PublicacionesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/contacto'
+    | '/politica-de-privacidad'
     | '/preguntas-frecuentes'
+    | '/publicaciones'
     | '/servicios'
     | '/sobre-nosotros'
+    | '/publicaciones/$slug'
+    | '/publicaciones/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/contacto'
+    | '/politica-de-privacidad'
     | '/preguntas-frecuentes'
     | '/servicios'
     | '/sobre-nosotros'
+    | '/publicaciones/$slug'
+    | '/publicaciones'
   id:
     | '__root__'
     | '/'
     | '/contacto'
+    | '/politica-de-privacidad'
     | '/preguntas-frecuentes'
+    | '/publicaciones'
     | '/servicios'
     | '/sobre-nosotros'
+    | '/publicaciones/$slug'
+    | '/publicaciones/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactoRoute: typeof ContactoRoute
+  PoliticaDePrivacidadRoute: typeof PoliticaDePrivacidadRoute
   PreguntasFrecuentesRoute: typeof PreguntasFrecuentesRoute
+  PublicacionesRoute: typeof PublicacionesRouteWithChildren
   ServiciosRoute: typeof ServiciosRoute
   SobreNosotrosRoute: typeof SobreNosotrosRoute
 }
@@ -111,11 +159,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServiciosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/publicaciones': {
+      id: '/publicaciones'
+      path: '/publicaciones'
+      fullPath: '/publicaciones'
+      preLoaderRoute: typeof PublicacionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/preguntas-frecuentes': {
       id: '/preguntas-frecuentes'
       path: '/preguntas-frecuentes'
       fullPath: '/preguntas-frecuentes'
       preLoaderRoute: typeof PreguntasFrecuentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politica-de-privacidad': {
+      id: '/politica-de-privacidad'
+      path: '/politica-de-privacidad'
+      fullPath: '/politica-de-privacidad'
+      preLoaderRoute: typeof PoliticaDePrivacidadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contacto': {
@@ -132,13 +194,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/publicaciones/': {
+      id: '/publicaciones/'
+      path: '/'
+      fullPath: '/publicaciones/'
+      preLoaderRoute: typeof PublicacionesIndexRouteImport
+      parentRoute: typeof PublicacionesRoute
+    }
+    '/publicaciones/$slug': {
+      id: '/publicaciones/$slug'
+      path: '/$slug'
+      fullPath: '/publicaciones/$slug'
+      preLoaderRoute: typeof PublicacionesSlugRouteImport
+      parentRoute: typeof PublicacionesRoute
+    }
   }
 }
+
+interface PublicacionesRouteChildren {
+  PublicacionesSlugRoute: typeof PublicacionesSlugRoute
+  PublicacionesIndexRoute: typeof PublicacionesIndexRoute
+}
+
+const PublicacionesRouteChildren: PublicacionesRouteChildren = {
+  PublicacionesSlugRoute: PublicacionesSlugRoute,
+  PublicacionesIndexRoute: PublicacionesIndexRoute,
+}
+
+const PublicacionesRouteWithChildren = PublicacionesRoute._addFileChildren(
+  PublicacionesRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactoRoute: ContactoRoute,
+  PoliticaDePrivacidadRoute: PoliticaDePrivacidadRoute,
   PreguntasFrecuentesRoute: PreguntasFrecuentesRoute,
+  PublicacionesRoute: PublicacionesRouteWithChildren,
   ServiciosRoute: ServiciosRoute,
   SobreNosotrosRoute: SobreNosotrosRoute,
 }

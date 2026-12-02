@@ -1,120 +1,162 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Reveal } from "@/components/Reveal";
-import { 
-  ArrowUpRight, 
-  CheckCircle2, 
-  Network, 
-  ShieldCheck, 
-  Award, 
-  LayoutDashboard 
-} from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Layers, ShieldAlert, ClipboardCheck } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
+import { buildPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/servicios")({
-  head: () => ({
-    meta: [
-      { title: "Servicios | QiA Consulting Group" },
-      { name: "description", content: "Soluciones de Consultoría y Optimización Estratégica en cumplimiento regulatorio y excelencia técnica." },
-      { property: "og:title", content: "Servicios | QiA Consulting Group" },
-      { property: "og:description", content: "Transformamos el cumplimiento regulatorio en una ventaja competitiva mediante procesos automatizados." },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Servicios · QiA Consulting Group",
+      description:
+        "Arquitectura de procesos y transformación digital regulatoria, consultoría INVIMA (DM, EB, RDIV, SaMD, CCAA, CCS y UDI), normas ISO 9001, 13485, 27001 y 42001, y Dirección Técnica Asistida (SDTA).",
+      path: "/servicios",
+    }),
   component: ServicesPage,
 });
 
 function ServicesPage() {
   const { t } = useLanguage();
 
-  const services = [
+  const mainServices = [
     {
-      icon: <Network size={28} className="text-gold" />,
-      title: t("Arquitectura de Procesos y Transformación Digital Regulatoria", "Process Architecture and Digital Regulatory Transformation"),
-      desc: t("En un entorno de salud altamente regulado, la eficiencia operativa es el pilar de la escalabilidad. No nos limitamos a documentar; rediseñamos sus flujos operativos integrando automatización inteligente.", "In a highly regulated health environment, operational efficiency is the pillar of scalability. We do not limit ourselves to documenting; we redesign your operational flows integrating intelligent automation."),
-      modules: [
-        {
-          title: t("Diagnóstico y rediseño", "Diagnosis and redesign"),
-          desc: t("Identificación precisa de cuellos de botella en áreas de calidad y regulatorias.", "Precise identification of bottlenecks in quality and regulatory areas.")
-        },
-        {
-          title: t("Implementación de flujos", "Flow implementation"),
-          desc: t("Automatización de tecnovigilancia, control de cambios, gestión de proveedores y soporte técnico mediante IA y herramientas integradas.", "Automation of technovigilance, change control, supplier management, and technical support using AI and integrated tools.")
-        },
-        {
-          title: t("Trazabilidad de datos", "Data traceability"),
-          desc: t("Aseguramos que su operación sea auditable, ágil y esté siempre lista para inspecciones.", "We ensure your operation is auditable, agile, and always ready for inspections.")
-        },
-        {
-          title: t("Valor diferencial", "Differential value"),
-          desc: t("Reducimos la carga administrativa de su equipo técnico, permitiendo un enfoque estratégico en la innovación.", "We reduce the administrative burden on your technical team, allowing a strategic focus on innovation.")
-        }
-      ]
+      id: "arquitectura",
+      tag: "01",
+      title: t(
+        "Arquitectura de Procesos y Transformación Digital Regulatoria",
+        "Process Architecture and Regulatory Digital Transformation",
+      ),
+      desc: t(
+        "Rediseñamos flujos de calidad y asuntos regulatorios para sustituir registros dispersos por operación digital trazable. Identificamos cada bottleneck operativo y automatizamos procesos críticos como tecnovigilancia, control de cambios, evaluación de proveedores y soporte técnico.",
+        "We redesign quality and regulatory workflows to replace scattered paperwork with traceable digital operations. We identify operational bottlenecks and automate critical workflows including technovigilance, change control, supplier qualification, and technical support.",
+      ),
+      bullets: [
+        t("Diagnóstico y rediseño de flujos operativos", "Operational workflow diagnosis and redesign"),
+        t("Automatización con RPA e Inteligencia Artificial", "Automation with RPA and Artificial Intelligence"),
+        t("Trazabilidad digital lista para inspección", "Audit-ready digital traceability"),
+        t("Reducción de carga administrativa del equipo técnico", "Reduced administrative load on technical teams"),
+      ],
     },
     {
-      icon: <ShieldCheck size={28} className="text-gold" />,
+      id: "invima",
+      tag: "02",
       title: t("Consultoría Regulatoria INVIMA", "INVIMA Regulatory Consulting"),
-      desc: t("Guiamos a fabricantes e importadores en el laberinto normativo colombiano para garantizar una entrada y permanencia exitosa en el mercado.", "We guide manufacturers and importers through the Colombian regulatory maze to ensure a successful market entry and permanence."),
-      modules: [
-        {
-          title: t("Certificaciones CCAA", "CCAA Certifications"),
-          desc: t("Acompañamiento integral en la obtención del Certificado de Almacenamiento y Acondicionamiento.", "Comprehensive support in obtaining the Storage and Conditioning Certificate.")
-        },
-        {
-          title: t("Condiciones Sanitarias (CCS)", "Sanitary Conditions (CCS)"),
-          desc: t("Evaluación y adecuación de plantas para el cumplimiento de normativas vigentes.", "Plant evaluation and adaptation to comply with current regulations.")
-        },
-        {
-          title: t("Estrategia para Dispositivos y Software Médico", "Strategy for Medical Devices and Software"),
-          desc: t("Definición de rutas regulatorias óptimas según el riesgo y clasificación del producto.", "Definition of optimal regulatory routes according to product risk and classification.")
-        },
-        {
-          title: t("Gestión Documental", "Document Management"),
-          desc: t("Preparación exhaustiva de expedientes ante INVIMA.", "Exhaustive preparation of dossiers for INVIMA.")
-        }
-      ]
+      desc: t(
+        "Gestionamos trámites y habilitaciones sanitarias ante el INVIMA en Colombia para dispositivos médicos (DM), equipos biomédicos (EB), reactivos de diagnóstico in vitro (RDIV) y software médico (SaMD), asegurando rigor técnico desde la estrategia inicial hasta la radicación y seguimiento.",
+        "We manage sanitary filings and facility certifications before INVIMA in Colombia for medical devices (DM), biomedical equipment (EB), in vitro diagnostics (IVD), and software as a medical device (SaMD), ensuring technical rigor from initial strategy through filing and follow-up.",
+      ),
+      bullets: [
+        t(
+          "Certificación y recertificación CCAA para DM/EB (Res. 4002/2007) y RDIV (Dec. 3770/2004 y Res. 132/2006)",
+          "CCAA certification and recertification for DM/EB (Res. 4002/2007) and IVD (Dec. 3770/2004 & Res. 132/2006)",
+        ),
+        t(
+          "Concepto de Condiciones Sanitarias (CCS) para fabricantes (Decreto 4725 de 2005)",
+          "Sanitary Conditions certification (CCS) for manufacturers (Decree 4725 of 2005)",
+        ),
+        t(
+          "Registros sanitarios, permisos de comercialización y modificaciones técnicas y legales",
+          "Sanitary registrations, marketing authorizations, and technical or legal amendments",
+        ),
+        t(
+          "Registro de estándar semántico y código UDI (Resolución 1405 de 2022)",
+          "Semantic standard and UDI code registration (Resolution 1405 of 2022)",
+        ),
+      ],
     },
     {
-      icon: <Award size={28} className="text-gold" />,
-      title: t("Sistemas de Gestión de Calidad (SGC)", "Quality Management Systems (QMS)"),
-      desc: t("Implementamos sistemas de gestión que mejoran el rendimiento organizacional y garantizan el cumplimiento de estándares internacionales.", "We implement management systems that improve organizational performance and ensure compliance with international standards."),
-      modules: [
-        {
-          title: t("Certificación ISO", "ISO Certification"),
-          desc: t("Implementación y mantenimiento de ISO 13485 (dispositivos médicos), ISO 9001 (calidad) e ISO/IEC 27001 (seguridad de la información).", "Implementation and maintenance of ISO 13485 (medical devices), ISO 9001 (quality), and ISO/IEC 27001 (information security).")
-        },
-        {
-          title: t("Auditorías Internas", "Internal Audits"),
-          desc: t("Evaluaciones rigurosas para asegurar el cumplimiento antes de procesos de certificación o inspecciones oficiales.", "Rigorous evaluations to ensure compliance before certification processes or official inspections.")
-        },
-        {
-          title: t("Vigilancia Post-mercado", "Post-market Surveillance"),
-          desc: t("Sistemas robustos de Tecnovigilancia y Reactivovigilancia que protegen su reputación y la seguridad del paciente.", "Robust Technovigilance and Reactivovigilance systems that protect your reputation and patient safety.")
-        }
-      ]
+      id: "iso",
+      tag: "03",
+      title: t("Sistemas de Gestión de Calidad y Normas ISO", "Quality and ISO Management Systems"),
+      desc: t(
+        "Diseñamos, implementamos, auditamos y mantenemos sistemas de gestión enfocados en la operación real de organizaciones de salud, dispositivos médicos, tecnología y manufactura, con acompañamiento completo ante entes certificadores.",
+        "We design, implement, audit, and maintain management systems grounded in real daily operations across healthcare, medical devices, technology, and manufacturing, with full support during certification audits.",
+      ),
+      bullets: [
+        t(
+          "ISO 13485 (dispositivos médicos) articulada con gestión de riesgos ISO 14971",
+          "ISO 13485 (medical devices) integrated with ISO 14971 risk management",
+        ),
+        t(
+          "ISO/IEC 42001:2023 (Sistemas de Gestión de Inteligencia Artificial)",
+          "ISO/IEC 42001:2023 (Artificial Intelligence Management Systems)",
+        ),
+        t(
+          "ISO 9001 (gestión de calidad) e ISO/IEC 27001 (seguridad de la información)",
+          "ISO 9001 (quality management) and ISO/IEC 27001 (information security)",
+        ),
+        t(
+          "Auditorías internas bajo ISO 19011 y simulación previa a visita certificadora",
+          "Internal audits under ISO 19011 and pre-certification mock audits",
+        ),
+      ],
+    },
+  ];
+
+  const sdtaModules = [
+    {
+      code: "01",
+      title: t("Programa de Capacitaciones", "Training Program"),
+      desc: t(
+        "Planeación anual, formación técnica del personal operativo y evaluación documentada de eficacia por rol.",
+        "Annual scheduling, technical staff training, and documented role-based competence evaluation.",
+      ),
     },
     {
-      icon: <LayoutDashboard size={28} className="text-gold" />,
-      title: t("Sistema de Dirección Técnica Asistida (SDTA)", "Assisted Technical Management System (SDTA)"),
-      desc: t("El cumplimiento normativo es una operación constante. Nuestro modelo SDTA permite a las empresas de salud externalizar su Dirección Técnica bajo un esquema modular, garantizando eficiencia sin la carga administrativa de un equipo interno de gran escala.", "Regulatory compliance is a constant operation. Our SDTA model allows health companies to outsource their Technical Management under a modular scheme, ensuring efficiency without the administrative burden of a large internal team."),
-      modules: [
-        {
-          title: t("Capacitación y Competencia", "Training and Competence"),
-          desc: t("Programa anual estructurado (cronograma, material formativo, ejecución y medición de competencias/resultados).", "Structured annual program (schedule, training material, execution, and measurement of competencies/results).")
-        },
-        {
-          title: t("Gestión de PQRS", "PQR Management"),
-          desc: t("Registro, análisis de causa raíz, elaboración de respuestas técnicas y seguimiento de indicadores mensuales de tendencia.", "Registration, root cause analysis, preparation of technical responses, and tracking of monthly trend indicators.")
-        },
-        {
-          title: t("Vigilancia Post-mercado", "Post-market Surveillance"),
-          desc: t("Gestión integral de incidentes, reportes trimestrales ante INVIMA, monitoreo de alertas sanitarias y ejecución del simulacro anual de retiro de producto.", "Comprehensive incident management, quarterly reports to INVIMA, monitoring of health alerts, and execution of the annual product recall drill.")
-        },
-        {
-          title: t("Autoinspecciones", "Self-inspections"),
-          desc: t("Programa anual de auditorías regulatorias, identificación de hallazgos, definición de acciones correctivas y seguimiento al cierre efectivo de brechas.", "Annual regulatory audit program, identification of findings, definition of corrective actions, and tracking to effectively close gaps.")
-        }
-      ]
-    }
+      code: "02",
+      title: t("Autoinspecciones y Gestión CAPA", "Self-Inspections & CAPA Management"),
+      desc: t(
+        "Ejecución periódica de protocolos CCAA, análisis de root cause y verificación de cierre de acciones correctivas.",
+        "Scheduled execution of CCAA protocols, root cause analysis, and verified closure of corrective actions.",
+      ),
+    },
+    {
+      code: "03",
+      title: t("Vigilancia Posmercado y Tecnovigilancia", "Post-Market Surveillance & Technovigilance"),
+      desc: t(
+        "Monitoreo mensual de alertas FDA e INVIMA, actas en cero firmadas, gestión FOREIA y simulacro anual de retiro.",
+        "Monthly FDA and INVIMA alert monitoring, signed zero-alert logs, FOREIA reporting, and annual mock recalls.",
+      ),
+    },
+    {
+      code: "04",
+      title: t("Gestión de PQRS", "Complaints & PQRS Management"),
+      desc: t(
+        "Registro estructurado de quejas y reclamos técnicos, investigación documentada e indicadores mensuales de tendencia.",
+        "Structured logging of technical complaints, documented investigation, and monthly trend metrics.",
+      ),
+    },
+  ];
+
+  const platforms = [
+    {
+      icon: Layers,
+      name: "QiA CRM & Gestión",
+      subtitle: t("Control operativo, formación y auditorías", "Operational control, training & audits"),
+      desc: t(
+        "Centraliza cronogramas Gantt de proyectos regulatorios, repositorio de capacitación técnica con reportes de cumplimiento por empresa y programas anuales de auditoría interna bajo ISO 19011.",
+        "Centralizes Gantt timelines for regulatory projects, technical training modules with company compliance reports, and annual internal audit programs under ISO 19011.",
+      ),
+    },
+    {
+      icon: ClipboardCheck,
+      name: "QiA Autoinspecciones y CAPA",
+      subtitle: t("9 protocolos CCAA + Asistente IA", "9 CCAA protocols + AI Assistant"),
+      desc: t(
+        "Opera nueve listas maestras de verificación CCAA por sede, genera informes automáticos en formato Word y gestiona planes CAPA con Asistente IA para análisis de causa raíz y seguimiento de eficacia.",
+        "Runs nine master CCAA verification checklists by site, generates automated Word audit reports, and manages CAPA workflows with an AI Assistant for root cause analysis and effectiveness verification.",
+      ),
+    },
+    {
+      icon: ShieldAlert,
+      name: "QiA Postmercado",
+      subtitle: t("RPA FDA/INVIMA, FOREIA y retiros en 6 fases", "FDA/INVIMA RPA, FOREIA & 6-stage recalls"),
+      desc: t(
+        "Ejecuta monitoreo RPA sobre alertas FDA e INVIMA, custodia actas en cero firmadas digitalmente, controla plazos FOREIA (72 horas y consolidado trimestral) y documenta simulacros de retiro en seis fases.",
+        "Executes RPA monitoring across FDA and INVIMA alerts, archives digitally signed zero-alert records, tracks FOREIA deadlines (72-hour and quarterly), and documents six-stage recall drills.",
+      ),
+    },
   ];
 
   return (
@@ -125,59 +167,172 @@ function ServicesPage() {
           <p className="text-xs uppercase tracking-[0.25em] text-gold mb-5 animate-fade-up">
             {t("Servicios", "Services")}
           </p>
-          {/* Título Principal H1 */}
-          <h1 className="font-display text-4xl md:text-6xl leading-[1.1] text-cream max-w-4xl animate-fade-up" style={{ animationDelay: "100ms" }}>
-            {t("Soluciones de Consultoría y", "Consulting Solutions and")} <span className="italic text-gradient-gold">{t("Optimización Estratégica", "Strategic Optimization")}</span>
+          <h1
+            className="font-display text-5xl md:text-7xl leading-[1.05] text-cream max-w-4xl animate-fade-up"
+            style={{ animationDelay: "100ms" }}
+          >
+            {t("Soluciones técnicas en", "Technical solutions in")}{" "}
+            <span className="italic text-gradient-gold">{t("cumplimiento", "compliance")}</span>{" "}
+            {t("y eficiencia operativa.", "and operational efficiency.")}
           </h1>
-          <p className="mt-7 max-w-3xl text-lg text-muted-foreground animate-fade-up leading-relaxed" style={{ animationDelay: "200ms" }}>
-            {t("Transformamos el cumplimiento regulatorio en una ventaja competitiva mediante procesos automatizados y excelencia técnica.", "We transform regulatory compliance into a competitive advantage through automated processes and technical excellence.")}
+          <p
+            className="mt-7 max-w-2xl text-lg text-muted-foreground leading-relaxed animate-fade-up"
+            style={{ animationDelay: "200ms" }}
+          >
+            {t(
+              "Cuatro líneas especializadas diseñadas para sostener la operación sanitaria y la madurez de gestión de su organización en Colombia.",
+              "Four specialized practice lines built to sustain sanitary operations and management system maturity for your organization in Colombia.",
+            )}
           </p>
+
+          <nav
+            aria-label={t("Acceso rápido a servicios", "Service quick navigation")}
+            className="mt-10 flex flex-wrap gap-3 animate-fade-up"
+            style={{ animationDelay: "260ms" }}
+          >
+            {[
+              { href: "#arquitectura", label: t("01 · Arquitectura y Digitalización", "01 · Architecture & Digital") },
+              { href: "#invima", label: t("02 · Consultoría INVIMA", "02 · INVIMA Regulatory") },
+              { href: "#iso", label: t("03 · Normas ISO e IA", "03 · ISO & AI Standards") },
+              { href: "#sdta", label: t("04 · Dirección Técnica (SDTA)", "04 · Assisted Technical Direction") },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="rounded-full border border-border/70 bg-card/60 px-4 py-2 text-xs text-foreground/85 hover:border-gold/60 hover:text-gold transition"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
       <section className="py-24">
-        <div className="container-x space-y-12">
-          {services.map((s, i) => (
-            <Reveal key={s.title} delay={i * 60}>
-              <article className="group relative grid md:grid-cols-12 gap-8 md:gap-12 rounded-3xl border border-border/60 bg-card/40 p-8 md:p-12 hover:border-gold/50 transition-all shadow-sm hover:shadow-md">
-                
-                {/* Icono y Título (H2) */}
-                <div className="md:col-span-5 flex flex-col gap-5">
-                  <div className="h-14 w-14 rounded-2xl bg-gold/10 flex items-center justify-center border border-gold/20">
-                    {s.icon}
-                  </div>
-                  <div>
-                    <h2 className="font-display text-2xl md:text-3xl text-cream leading-tight">{s.title}</h2>
-                    <p className="mt-4 text-muted-foreground leading-relaxed">{s.desc}</p>
-                  </div>
+        <div className="container-x space-y-8">
+          {mainServices.map((s, i) => (
+            <Reveal key={s.id} delay={i * 60}>
+              <article
+                id={s.id}
+                className="scroll-mt-24 group relative grid lg:grid-cols-12 gap-8 rounded-2xl border border-border/60 bg-card/70 p-8 md:p-12 hover:border-gold/60 transition-all"
+              >
+                <div className="lg:col-span-2">
+                  <p className="text-xs uppercase tracking-[0.25em] text-gold">{s.tag}</p>
                 </div>
-
-                {/* Sub-módulos (H3) y CTA */}
-                <div className="md:col-span-7 flex flex-col justify-between">
-                  <div className="grid sm:grid-cols-2 gap-6">
-                    {s.modules.map((m) => (
-                      <div key={m.title} className="space-y-2">
-                        <h3 className="flex items-start gap-2 text-sm font-semibold text-cream">
-                          <CheckCircle2 size={16} className="text-gold mt-0.5 shrink-0" />
-                          <span>{m.title}</span>
-                        </h3>
-                        <p className="text-sm text-muted-foreground/90 pl-6 leading-relaxed">
-                          {m.desc}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                  
-                  <div className="mt-10 pt-6 border-t border-border/40">
-                    <Link to="/contacto" className="inline-flex items-center gap-2 text-sm font-medium text-gold hover:text-gold-light hover:gap-3 transition-all">
-                      {t("Solicitar sesión de diagnóstico técnico", "Request technical diagnosis session")} <ArrowUpRight size={16} />
+                <div className="lg:col-span-5">
+                  <h2 className="font-display text-2xl md:text-3xl text-cream leading-tight">
+                    {s.title}
+                  </h2>
+                  <p className="mt-4 text-muted-foreground leading-relaxed">{s.desc}</p>
+                </div>
+                <div className="lg:col-span-5 space-y-3">
+                  {s.bullets.map((b) => (
+                    <div key={b} className="flex items-start gap-2.5 text-sm text-foreground/85">
+                      <CheckCircle2 size={16} className="text-gold mt-0.5 shrink-0" />
+                      <span>{b}</span>
+                    </div>
+                  ))}
+                  <div className="pt-3">
+                    <Link
+                      to="/contacto"
+                      className="inline-flex items-center gap-1.5 text-sm text-gold hover:gap-2.5 transition-all"
+                    >
+                      {t("Solicitar diagnóstico técnico", "Request technical assessment")}{" "}
+                      <ArrowUpRight size={14} />
                     </Link>
                   </div>
                 </div>
-
               </article>
             </Reveal>
           ))}
+
+          {/* 04 · SDTA + 3 PROPRIETARY PLATFORMS */}
+          <Reveal delay={180}>
+            <article
+              id="sdta"
+              className="scroll-mt-24 rounded-2xl border border-gold/35 bg-card/80 p-8 md:p-12 space-y-10"
+            >
+              <div className="grid lg:grid-cols-12 gap-8">
+                <div className="lg:col-span-2">
+                  <p className="text-xs uppercase tracking-[0.25em] text-gold">04</p>
+                </div>
+                <div className="lg:col-span-10">
+                  <h2 className="font-display text-2xl md:text-4xl text-cream leading-tight">
+                    {t(
+                      "Sistema de Dirección Técnica Asistida (SDTA)",
+                      "Assisted Technical Direction System (SDTA)",
+                    )}
+                  </h2>
+                  <p className="mt-4 max-w-3xl text-muted-foreground leading-relaxed">
+                    {t(
+                      "Modelo modular en el que QiA ejecuta y documenta de forma periódica las actividades regulatorias exigidas por el INVIMA para empresas importadoras y comercializadoras, asegurando evidencia fechada y audit readiness continuo sin sobrecargar a su equipo interno.",
+                      "Modular model in which QiA periodically executes and documents regulatory activities required by INVIMA for importing and distributing companies, ensuring dated evidence and continuous audit readiness without overloading your internal team.",
+                    )}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {sdtaModules.map((mod) => (
+                  <div
+                    key={mod.code}
+                    className="rounded-xl border border-border/60 bg-navy-deep/70 p-6 flex flex-col justify-between"
+                  >
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.2em] text-gold">{mod.code}</p>
+                      <h3 className="mt-3 font-display text-lg text-cream">{mod.title}</h3>
+                      <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">
+                        {mod.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-8 border-t border-border/50">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.25em] text-gold">
+                      {t("Ecosistema tecnológico propio", "Proprietary technology ecosystem")}
+                    </p>
+                    <h3 className="mt-2 font-display text-2xl md:text-3xl text-cream">
+                      {t(
+                        "Tres plataformas en operación que respaldan cada entrega.",
+                        "Three live platforms backing every deliverable.",
+                      )}
+                    </h3>
+                  </div>
+                  <Link
+                    to="/contacto"
+                    className="inline-flex items-center gap-1.5 text-sm text-gold hover:gap-2.5 transition-all shrink-0"
+                  >
+                    {t("Solicitar demostración técnica", "Request technical walkthrough")}{" "}
+                    <ArrowUpRight size={14} />
+                  </Link>
+                </div>
+
+                <div className="grid md:grid-cols-3 gap-5">
+                  {platforms.map((plat) => (
+                    <div
+                      key={plat.name}
+                      className="rounded-xl border border-gold/25 bg-navy/85 p-6 hover:border-gold/55 transition"
+                    >
+                      <div className="grid h-10 w-10 place-items-center rounded-lg bg-gradient-gold text-primary-foreground shadow-gold">
+                        <plat.icon size={19} />
+                      </div>
+                      <h4 className="mt-4 font-display text-xl text-cream">{plat.name}</h4>
+                      <p className="mt-1 text-xs uppercase tracking-[0.14em] text-gold-soft">
+                        {plat.subtitle}
+                      </p>
+                      <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                        {plat.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </article>
+          </Reveal>
         </div>
       </section>
 
@@ -185,14 +340,24 @@ function ServicesPage() {
         <div className="container-x">
           <Reveal>
             <div className="rounded-3xl border border-gold/30 bg-gradient-to-br from-navy to-navy-deep p-12 md:p-16 text-center shadow-elevated">
-              <h2 className="font-display text-3xl md:text-5xl text-cream max-w-2xl mx-auto leading-tight">
-                {t("¿Listo para llevar su", "Ready to take your")} <span className="italic text-gradient-gold">{t("operación al siguiente nivel?", "operation to the next level?")}</span>
-              </h2>
-              <p className="mt-5 text-muted-foreground max-w-xl mx-auto">
-                {t("Nuestro equipo de expertos está preparado para analizar su situación actual y diseñar una ruta clara de optimización.", "Our team of experts is ready to analyze your current situation and design a clear optimization path.")}
+              <h3 className="font-display text-3xl md:text-5xl text-cream max-w-2xl mx-auto leading-tight">
+                {t("Defina el alcance técnico que requiere su", "Define the technical scope your")}{" "}
+                <span className="italic text-gradient-gold">
+                  {t("organización", "organization needs")}
+                </span>
+                .
+              </h3>
+              <p className="mt-5 text-muted-foreground max-w-xl mx-auto leading-relaxed">
+                {t(
+                  "Solicite una sesión de diagnóstico inicial para evaluar brechas reales, prioridades normativas y tiempos de ejecución.",
+                  "Request an initial technical assessment to identify actual gaps, regulatory priorities, and realistic timelines.",
+                )}
               </p>
-              <Link to="/contacto" className="mt-10 inline-flex items-center gap-2 rounded-full bg-gradient-gold px-8 py-4 text-sm font-medium text-primary-foreground shadow-gold hover:scale-105 transition-transform">
-                {t("Solicitar sesión de diagnóstico técnico", "Request technical diagnosis session")} <ArrowUpRight size={18} />
+              <Link
+                to="/contacto"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-gold px-7 py-3.5 text-sm font-medium text-primary-foreground shadow-gold"
+              >
+                {t("Agende su diagnóstico", "Book your assessment")} <ArrowUpRight size={18} />
               </Link>
             </div>
           </Reveal>

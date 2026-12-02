@@ -13,6 +13,7 @@ export function SiteHeader() {
     { to: "/", label: t("Inicio", "Home") },
     { to: "/sobre-nosotros", label: t("Sobre nosotros", "About Us") },
     { to: "/servicios", label: t("Servicios", "Services") },
+    { to: "/publicaciones", label: t("Publicaciones", "Insights") },
     { to: "/preguntas-frecuentes", label: t("Preguntas Frecuentes", "FAQ") },
     { to: "/contacto", label: t("Contacto", "Contact") },
   ] as const;
@@ -32,17 +33,17 @@ export function SiteHeader() {
           : "bg-transparent"
       }`}
     >
-      <div className="container-x flex h-20 items-center justify-between">
-        <Link to="/" className="flex items-center gap-3 group">
+      <div className="container-x flex h-20 items-center justify-between gap-4">
+        <Link to="/" className="flex items-center gap-3 group shrink-0">
           <img src={logo} alt="QiA Consulting Group" className="h-10 w-auto" />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-9">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label={t("Navegación principal", "Primary navigation")}>
           {nav.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="text-sm tracking-wide text-foreground/80 hover:text-gold transition-colors relative"
+              className="text-sm tracking-wide text-foreground/80 hover:text-gold transition-colors relative whitespace-nowrap"
               activeProps={{ className: "text-gold" }}
               activeOptions={{ exact: n.to === "/" }}
             >
@@ -51,32 +52,38 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-4">
-          <button 
-            onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
-            className="text-sm font-medium text-foreground hover:text-gold transition"
+        <div className="hidden lg:flex items-center gap-4 shrink-0">
+          <button
+            type="button"
+            onClick={() => setLang(lang === "es" ? "en" : "es")}
+            aria-label={t("Cambiar idioma a inglés", "Switch language to Spanish")}
+            className="text-sm font-medium text-foreground hover:text-gold transition cursor-pointer"
           >
-            {lang === 'es' ? 'EN' : 'ES'}
+            {lang === "es" ? "EN" : "ES"}
           </button>
           <Link
             to="/contacto"
-            className="inline-flex items-center justify-center rounded-full bg-gradient-gold px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-gold hover:opacity-95 transition"
+            className="inline-flex items-center justify-center rounded-full bg-gradient-gold px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-gold hover:opacity-95 transition whitespace-nowrap"
           >
-            {t("Agenda una reunión", "Book a meeting")}
+            {t("Agende una reunión", "Book a meeting")}
           </Link>
         </div>
 
         <div className="lg:hidden flex items-center gap-4">
-          <button 
-            onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
-            className="text-sm font-medium text-foreground hover:text-gold transition"
+          <button
+            type="button"
+            onClick={() => setLang(lang === "es" ? "en" : "es")}
+            aria-label={t("Cambiar idioma a inglés", "Switch language to Spanish")}
+            className="text-sm font-medium text-foreground hover:text-gold transition cursor-pointer"
           >
-            {lang === 'es' ? 'EN' : 'ES'}
+            {lang === "es" ? "EN" : "ES"}
           </button>
           <button
-            aria-label="Menǧ"
+            type="button"
+            aria-label={t("Menú", "Menu")}
+            aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="text-foreground p-2"
+            className="text-foreground p-2 cursor-pointer"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -103,7 +110,7 @@ export function SiteHeader() {
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex w-fit items-center justify-center rounded-full bg-gradient-gold px-5 py-2.5 text-sm font-medium text-primary-foreground"
             >
-              {t("Agenda una reunión", "Book a meeting")}
+              {t("Agende una reunión", "Book a meeting")}
             </Link>
           </div>
         </div>

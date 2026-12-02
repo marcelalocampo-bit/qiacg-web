@@ -8,26 +8,77 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { LanguageProvider } from "@/components/LanguageContext";
+import { LanguageProvider, useOptionalLanguage } from "@/components/LanguageContext";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+const SITE_URL = "https://qiacg.net";
+const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
+
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#organization`,
+  name: "QIA CONSULTING GROUP SAS",
+  alternateName: ["QIACG SAS", "QiA Consulting Group"],
+  legalName: "QIA CONSULTING GROUP SAS",
+  taxID: "902029355-8",
+  url: SITE_URL,
+  logo: OG_IMAGE_URL,
+  image: OG_IMAGE_URL,
+  description:
+    "Consultoría especializada en regulación sanitaria INVIMA, certificación CCAA y CCS, sistemas de gestión ISO 9001, ISO 13485, ISO/IEC 27001 e ISO/IEC 42001 y Dirección Técnica Asistida en Colombia.",
+  email: "slopez@qiacg.net",
+  telephone: "+573156961279",
+  areaServed: {
+    "@type": "Country",
+    name: "Colombia",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bogotá",
+    addressRegion: "Cundinamarca",
+    addressCountry: "CO",
+  },
+  sameAs: ["https://www.linkedin.com/company/qia-consulting-group/"],
+  founder: {
+    "@type": "Person",
+    name: "Sady Marcela López Ocampo",
+    jobTitle: "Fundadora y CEO",
+    sameAs: "https://www.linkedin.com/in/sady-marcela-lopez-ocampo-609bb5181/",
+  },
+};
+
 function NotFoundComponent() {
+  const { t } = useOptionalLanguage();
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+      <div className="max-w-md text-center rounded-2xl border border-gold/25 bg-card/70 p-10">
+        <p className="text-xs uppercase tracking-[0.25em] text-gold">QiA Consulting Group</p>
+        <h1 className="mt-4 font-display text-7xl font-bold text-gold">404</h1>
+        <h2 className="mt-4 font-display text-2xl text-cream">
+          {t("Página no encontrada", "Page not found")}
+        </h2>
+        <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+          {t(
+            "La dirección solicitada no existe o fue trasladada dentro de nuestro sitio.",
+            "The requested page does not exist or has been moved within our site.",
+          )}
         </p>
-        <div className="mt-6">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-full bg-gradient-gold px-6 py-2.5 text-sm font-medium text-primary-foreground shadow-gold transition hover:opacity-95"
           >
-            Go home
+            {t("Volver al inicio", "Go home")}
+          </Link>
+          <Link
+            to="/contacto"
+            className="inline-flex items-center justify-center rounded-full border border-foreground/25 px-6 py-2.5 text-sm font-medium text-foreground transition hover:border-gold hover:text-gold"
+          >
+            {t("Contacto", "Contact")}
           </Link>
         </div>
       </div>
@@ -38,34 +89,40 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
+  const { t } = useOptionalLanguage();
+
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+      <div className="max-w-md text-center rounded-2xl border border-gold/25 bg-card/70 p-10">
+        <p className="text-xs uppercase tracking-[0.25em] text-gold">QiA Consulting Group</p>
+        <h1 className="mt-4 font-display text-2xl text-cream">
+          {t("No fue posible cargar esta página", "This page could not be loaded")}
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+        <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+          {t(
+            "Ocurrió un inconveniente temporal al cargar el contenido. Puede intentar de nuevo o regresar al inicio.",
+            "A temporary issue occurred while loading this content. You can try again or return to the home page.",
+          )}
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-full bg-gradient-gold px-6 py-2.5 text-sm font-medium text-primary-foreground shadow-gold transition hover:opacity-95"
           >
-            Try again
+            {t("Intentar de nuevo", "Try again")}
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex items-center justify-center rounded-full border border-foreground/25 px-6 py-2.5 text-sm font-medium text-foreground transition hover:border-gold hover:text-gold"
           >
-            Go home
+            {t("Volver al inicio", "Go home")}
           </a>
         </div>
       </div>
@@ -75,19 +132,62 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-       meta: [
+    meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "QiA Consulting Group - Soluciones de Gestión" },
-      { name: "description", content: "Consultoría especializada en calidad, auditorías y cumplimiento normativo (ISO, CCAA) en Colombia." },
-      { name: "author", content: "QiA Consulting Group" },
-      { property: "og:title", content: "QiA Consulting Group - Soluciones de Gestión" },
-      { property: "og:description", content: "Consultoría especializada en calidad, auditorías y cumplimiento normativo (ISO, CCAA) en Colombia." },
+      {
+        title: "QiA Consulting Group · Regulación Sanitaria INVIMA, ISO y Dirección Técnica Asistida",
+      },
+      {
+        name: "description",
+        content:
+          "Consultoría especializada en regulación sanitaria INVIMA, certificación CCAA y CCS, normas ISO 9001, 13485, 27001 y 42001 y Dirección Técnica Asistida en Colombia.",
+      },
+      { name: "author", content: "QIA CONSULTING GROUP SAS" },
+      { property: "og:site_name", content: "QiA Consulting Group" },
+      { property: "og:locale", content: "es_CO" },
       { property: "og:type", content: "website" },
+      {
+        property: "og:title",
+        content: "QiA Consulting Group · Regulación Sanitaria INVIMA, ISO y Dirección Técnica Asistida",
+      },
+      {
+        property: "og:description",
+        content:
+          "Consultoría especializada en regulación sanitaria INVIMA, certificación CCAA y CCS, normas ISO 9001, 13485, 27001 y 42001 y Dirección Técnica Asistida en Colombia.",
+      },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "QiA Consulting Group · Regulación Sanitaria INVIMA, ISO y Dirección Técnica Asistida",
+      },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@QiAConsulting" },
+      {
+        name: "twitter:title",
+        content: "QiA Consulting Group · Regulación Sanitaria INVIMA, ISO y Dirección Técnica Asistida",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Consultoría especializada en regulación sanitaria INVIMA, certificación CCAA y CCS, normas ISO 9001, 13485, 27001 y 42001 y Dirección Técnica Asistida en Colombia.",
+      },
+      { name: "twitter:image", content: OG_IMAGE_URL },
     ],
     links: [
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
@@ -105,6 +205,10 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="es" className="dark">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+        />
       </head>
       <body className="dark">
         {children}
@@ -120,9 +224,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <LanguageProvider><Outlet /></LanguageProvider> breaks all child routes. */}
-      <LanguageProvider><Outlet /></LanguageProvider>
+      <LanguageProvider>
+        <Outlet />
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }
-
-
