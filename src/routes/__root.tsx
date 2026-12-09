@@ -14,40 +14,101 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 const SITE_URL = "https://qiacg.net";
+const LOGO_URL = `${SITE_URL}/qia-logo.png`;
 const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
 
-const ORGANIZATION_JSON_LD = {
+const KNOWS_ABOUT = [
+  "Regulación sanitaria INVIMA",
+  "Certificación CCAA",
+  "Certificación CCS",
+  "Dispositivos Médicos",
+  "Equipos Biomédicos",
+  "Reactivos de Diagnóstico In Vitro",
+  "Software como Dispositivo Médico (SaMD)",
+  "Tecnovigilancia",
+  "Código UDI",
+  "ISO 9001",
+  "ISO 13485",
+  "ISO/IEC 27001",
+  "ISO/IEC 42001",
+  "Dirección Técnica Asistida",
+];
+
+const SCHEMA_GRAPH_JSON_LD = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": `${SITE_URL}/#organization`,
-  name: "QIA CONSULTING GROUP SAS",
-  alternateName: ["QIACG SAS", "QiA Consulting Group"],
-  legalName: "QIA CONSULTING GROUP SAS",
-  taxID: "902029355-8",
-  url: SITE_URL,
-  logo: OG_IMAGE_URL,
-  image: OG_IMAGE_URL,
-  description:
-    "Consultoría especializada en regulación sanitaria INVIMA, certificación CCAA y CCS, sistemas de gestión ISO 9001, ISO 13485, ISO/IEC 27001 e ISO/IEC 42001 y Dirección Técnica Asistida en Colombia.",
-  email: "slopez@qiacg.net",
-  telephone: "+573156961279",
-  areaServed: {
-    "@type": "Country",
-    name: "Colombia",
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Bogotá",
-    addressRegion: "Cundinamarca",
-    addressCountry: "CO",
-  },
-  sameAs: ["https://www.linkedin.com/company/qia-consulting-group/"],
-  founder: {
-    "@type": "Person",
-    name: "Sady Marcela López Ocampo",
-    jobTitle: "Fundadora y CEO",
-    sameAs: "https://www.linkedin.com/in/sady-marcela-lopez-ocampo-609bb5181/",
-  },
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "QiA Consulting Group",
+      legalName: "QIA CONSULTING GROUP SAS",
+      alternateName: ["QIACG SAS", "QIA CONSULTING GROUP SAS"],
+      taxID: "902029355-8",
+      url: `${SITE_URL}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: LOGO_URL,
+        width: 440,
+        height: 226,
+      },
+      image: OG_IMAGE_URL,
+      email: "slopez@qiacg.net",
+      telephone: "+57 315 696 1279",
+      sameAs: ["https://www.linkedin.com/company/qia-consulting-group/"],
+      founder: {
+        "@type": "Person",
+        name: "Sady Marcela López Ocampo",
+        jobTitle: "Fundadora y CEO",
+        sameAs: "https://www.linkedin.com/in/sady-marcela-lopez-ocampo-609bb5181/",
+      },
+      knowsAbout: KNOWS_ABOUT,
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#professional-service`,
+      name: "QiA Consulting Group",
+      legalName: "QIA CONSULTING GROUP SAS",
+      alternateName: ["QIACG SAS", "QIA CONSULTING GROUP SAS"],
+      taxID: "902029355-8",
+      url: `${SITE_URL}/`,
+      logo: LOGO_URL,
+      image: OG_IMAGE_URL,
+      description:
+        "Consultoría especializada en regulación sanitaria INVIMA, certificación CCAA y CCS, registros sanitarios de dispositivos médicos y software médico SaMD, tecnovigilancia, sistemas de gestión ISO 9001, ISO 13485, ISO/IEC 27001 e ISO/IEC 42001 y Dirección Técnica Asistida en Colombia.",
+      telephone: "+57 315 696 1279",
+      email: "slopez@qiacg.net",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Bogotá",
+        addressRegion: "Bogotá D.C.",
+        postalCode: "111311",
+        addressCountry: "CO",
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "Colombia",
+      },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "08:00",
+          closes: "18:00",
+        },
+      ],
+      sameAs: ["https://www.linkedin.com/company/qia-consulting-group/"],
+      founder: {
+        "@type": "Person",
+        name: "Sady Marcela López Ocampo",
+        jobTitle: "Fundadora y CEO",
+        sameAs: "https://www.linkedin.com/in/sady-marcela-lopez-ocampo-609bb5181/",
+      },
+      knowsAbout: KNOWS_ABOUT,
+      parentOrganization: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+    },
+  ],
 };
 
 function NotFoundComponent() {
@@ -207,7 +268,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA_GRAPH_JSON_LD) }}
         />
       </head>
       <body className="dark">
