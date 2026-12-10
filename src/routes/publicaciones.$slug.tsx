@@ -17,12 +17,17 @@ export const Route = createFileRoute("/publicaciones/$slug")({
       });
     }
 
+    const articleImage = post.coverImage
+      ? `${SITE_URL}${post.coverImage.src}`
+      : OG_IMAGE_URL;
+
     return buildPageHead({
       title: `${post.title.es} · QiA Consulting Group`,
       description: post.summary.es,
       path: `/publicaciones/${post.slug}`,
       ogType: "article",
       publishedTime: post.publishedAt,
+      image: articleImage,
     });
   },
   component: PublicationDetailPage,
@@ -62,13 +67,17 @@ function PublicationDetailPage() {
     );
   }
 
+  const articleImageUrl = post.coverImage
+    ? `${SITE_URL}${post.coverImage.src}`
+    : OG_IMAGE_URL;
+
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title.es,
     alternativeHeadline: post.title.en,
     description: post.summary.es,
-    image: OG_IMAGE_URL,
+    image: articleImageUrl,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
     inLanguage: lang === "en" ? "en" : "es-CO",
@@ -160,10 +169,32 @@ function PublicationDetailPage() {
 
         <section className="py-16 md:py-20">
           <div className="container-x max-w-3xl">
+            {post.coverImage && (
+              <figure className="mb-12 overflow-hidden rounded-2xl border border-border/60 bg-card/60 shadow-elevated">
+                <img
+                  src={post.coverImage.src}
+                  alt={post.coverImage.alt[lang]}
+                  loading="eager"
+                  className="w-full h-auto object-cover aspect-[4/3]"
+                />
+              </figure>
+            )}
+
             <div className="space-y-6 text-base md:text-lg text-foreground/85 leading-[1.85]">
-              {post.paragraphs[lang].map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
+              {post.sections
+                ? post.sections[lang].map((section, sIdx) => (
+                    <div key={sIdx} className="space-y-6">
+                      {section.heading && (
+                        <h2 className="font-display text-2xl md:text-3xl text-cream leading-snug pt-4">
+                          {section.heading}
+                        </h2>
+                      )}
+                      {section.paragraphs.map((paragraph, pIdx) => (
+                        <p key={pIdx}>{paragraph}</p>
+                      ))}
+                    </div>
+                  ))
+                : post.paragraphs[lang].map((paragraph, idx) => <p key={idx}>{paragraph}</p>)}
             </div>
 
             {post.pdfGuide && (
@@ -174,16 +205,20 @@ function PublicationDetailPage() {
                       {t("Material descargable", "Downloadable resource")}
                     </p>
                     <h2 className="mt-2 font-display text-2xl text-cream">
-                      {t(
-                        "Guía visual de inspección CCAA",
-                        "CCAA inspection visual guide",
-                      )}
+                      {post.pdfGuide.title
+                        ? post.pdfGuide.title[lang]
+                        : t(
+                            "Guía visual de inspección CCAA",
+                            "CCAA inspection visual guide",
+                          )}
                     </h2>
                     <p className="mt-2 text-sm text-muted-foreground">
-                      {t(
-                        "Consulte o descargue la síntesis ejecutiva de seis láminas en formato PDF para compartir con su equipo técnico.",
-                        "Read or download the six-slide executive PDF synthesis to share with your technical team.",
-                      )}
+                      {post.pdfGuide.description
+                        ? post.pdfGuide.description[lang]
+                        : t(
+                            "Consulte o descargue la síntesis ejecutiva de seis láminas en formato PDF para compartir con su equipo técnico.",
+                            "Read or download the six-slide executive PDF synthesis to share with your technical team.",
+                          )}
                     </p>
                   </div>
                   <div className="flex flex-col gap-2 shrink-0">
@@ -191,7 +226,7 @@ function PublicationDetailPage() {
                       href={post.pdfGuide.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      download="guia-inspeccion-ccaa-invima-qia.pdf"
+                      download={post.pdfGuide.downloadFilename ?? "guia-visual-qia.pdf"}
                       className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-gold px-6 py-3 text-sm font-medium text-primary-foreground shadow-gold hover:opacity-95 transition"
                     >
                       <FileDown size={16} />
@@ -219,16 +254,20 @@ function PublicationDetailPage() {
                   {t("Diagnóstico técnico", "Technical assessment")}
                 </p>
                 <h2 className="mt-3 font-display text-3xl text-cream leading-tight">
-                  {t(
-                    "Evalúe su preparación real antes de la visita del INVIMA.",
-                    "Assess your real readiness ahead of the INVIMA inspection.",
-                  )}
+                  {post.cta
+                    ? post.cta.heading[lang]
+                    : t(
+                        "Evalúe su preparación real antes de la visita del INVIMA.",
+                        "Assess your real readiness ahead of the INVIMA inspection.",
+                      )}
                 </h2>
                 <p className="mt-4 text-sm md:text-base text-muted-foreground leading-relaxed max-w-2xl">
-                  {t(
-                    "Si su empresa prepara una certificación inicial, una recertificación CCAA o requiere estructurar su Dirección Técnica Asistida, conversemos sobre el estado actual de su operación.",
-                    "If your company is preparing for initial certification, CCAA recertification, or needs to structure Assisted Technical Direction, let us review the current status of your operation.",
-                  )}
+                  {post.cta
+                    ? post.cta.body[lang]
+                    : t(
+                        "Si su empresa prepara una certificación inicial, una recertificación CCAA o requiere estructurar su Dirección Técnica Asistida, conversemos sobre el estado actual de su operación.",
+                        "If your company is preparing for initial certification, CCAA recertification, or needs to structure Assisted Technical Direction, let us review the current status of your operation.",
+                      )}
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Link

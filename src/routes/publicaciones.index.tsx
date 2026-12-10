@@ -68,29 +68,48 @@ function PublicationsIndexPage() {
                   </span>
                 </div>
 
-                <h2 className="mt-5 font-display text-3xl md:text-4xl text-cream leading-tight max-w-3xl">
-                  <Link
-                    to="/publicaciones/$slug"
-                    params={{ slug: post.slug }}
-                    className="hover:text-gold transition-colors"
-                  >
-                    {post.title[lang]}
-                  </Link>
-                </h2>
+                <div className={post.coverImage ? "mt-5 grid md:grid-cols-12 gap-8 items-start" : ""}>
+                  <div className={post.coverImage ? "md:col-span-8" : ""}>
+                    <h2 className={`${post.coverImage ? "" : "mt-5 "}font-display text-3xl md:text-4xl text-cream leading-tight max-w-3xl`}>
+                      <Link
+                        to="/publicaciones/$slug"
+                        params={{ slug: post.slug }}
+                        className="hover:text-gold transition-colors"
+                      >
+                        {post.title[lang]}
+                      </Link>
+                    </h2>
 
-                <p className="mt-5 text-base text-muted-foreground leading-relaxed max-w-3xl">
-                  {post.summary[lang]}
-                </p>
+                    <p className="mt-5 text-base text-muted-foreground leading-relaxed max-w-3xl">
+                      {post.summary[lang]}
+                    </p>
 
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {post.normativeRefs.map((ref) => (
-                    <span
-                      key={ref}
-                      className="rounded-full border border-gold/25 bg-navy-deep/60 px-3.5 py-1 text-xs text-gold-soft"
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {post.normativeRefs.map((ref) => (
+                        <span
+                          key={ref}
+                          className="rounded-full border border-gold/25 bg-navy-deep/60 px-3.5 py-1 text-xs text-gold-soft"
+                        >
+                          {ref}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {post.coverImage && (
+                    <Link
+                      to="/publicaciones/$slug"
+                      params={{ slug: post.slug }}
+                      className="md:col-span-4 block overflow-hidden rounded-xl border border-border/60 bg-navy-deep/60"
                     >
-                      {ref}
-                    </span>
-                  ))}
+                      <img
+                        src={post.coverImage.src}
+                        alt={post.coverImage.alt[lang]}
+                        loading="lazy"
+                        className="w-full h-auto object-cover aspect-[4/3] group-hover:scale-[1.02] transition-transform duration-500"
+                      />
+                    </Link>
+                  )}
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-border/50 flex flex-wrap items-center justify-between gap-4">
