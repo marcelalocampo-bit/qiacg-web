@@ -5,6 +5,7 @@ export interface BilingualText {
 
 export interface PublicationSection {
   heading?: string;
+  subheading?: string;
   paragraphs: string[];
 }
 
@@ -19,6 +20,14 @@ export interface Publication {
   coverImage?: {
     src: string;
     alt: BilingualText;
+  };
+  diagramImage?: {
+    src: string;
+    downloadFilename?: string;
+    alt: BilingualText;
+    title: BilingualText;
+    description: BilingualText;
+    downloadLabel: BilingualText;
   };
   pdfGuide?: {
     href: string;
@@ -48,6 +57,176 @@ export interface Publication {
 }
 
 export const PUBLICACIONES: Publication[] = [
+  {
+    slug: "trazabilidad-invima-arquitectura-hibrida-ia-ccaa",
+    publishedAt: "2026-12-15",
+    readingTime: {
+      es: "4 min de lectura",
+      en: "4 min read",
+    },
+    category: {
+      es: "Automatización de Procesos · Regulación INVIMA",
+      en: "Process Automation · INVIMA Regulation",
+    },
+    title: {
+      es: "Trazabilidad INVIMA con IA: arquitectura híbrida de cuatro capas para auditorías CCAA",
+      en: "INVIMA Traceability with AI: Four-Layer Hybrid Architecture for CCAA Audits",
+    },
+    summary: {
+      es: "Arquitectura híbrida de 4 capas con OCR tipado, código determinista, HITL y Audit Trail para cumplir Decreto 4725 y Res. 4002 en auditorías CCAA.",
+      en: "Four-layer hybrid AI architecture with typed OCR, deterministic rules, HITL gates, and OpenTelemetry audit trails for INVIMA CCAA traceability.",
+    },
+    normativeRefs: [
+      "Decreto 4725 de 2005 (Art. 63)",
+      "Resolución 4002 de 2007 (Numeral 7)",
+      "ISO/IEC 42001",
+    ],
+    coverImage: {
+      src: "/publicaciones/trazabilidad-invima-arquitectura-hibrida-ia-ccaa.jpg",
+      alt: {
+        es: "Entorno regulatorio de dispositivos médicos e ingeniería de procesos para trazabilidad CCAA ante el INVIMA",
+        en: "Medical device regulatory environment and process engineering for INVIMA CCAA traceability",
+      },
+    },
+    diagramImage: {
+      src: "/publicaciones/diagrama-arquitectura-hibrida-trazabilidad-invima.png",
+      downloadFilename: "diagrama-arquitectura-hibrida-trazabilidad-invima-qia.png",
+      alt: {
+        es: "Diagrama de arquitectura híbrida de cuatro capas para trazabilidad INVIMA en bodegas CCAA: OCR con Pydantic, motor determinista, compuerta Human-in-the-Loop y OpenTelemetry con Evals",
+        en: "Four-layer hybrid architecture diagram for INVIMA traceability in CCAA warehouses: OCR with Pydantic, deterministic validation engine, Human-in-the-Loop gate, and OpenTelemetry with Evals",
+      },
+      title: {
+        es: "Arquitectura híbrida de cuatro capas para trazabilidad CCAA",
+        en: "Four-layer hybrid architecture for CCAA traceability",
+      },
+      description: {
+        es: "Consulte o descargue el diagrama técnico de una sola lámina con las cuatro capas del flujo regulado: OCR tipado, motor determinista, compuerta Human-in-the-Loop y trazabilidad OpenTelemetry.",
+        en: "Review or download the single-view technical diagram covering the four regulated pipeline layers: typed OCR, deterministic validation, Human-in-the-Loop gate, and OpenTelemetry audit trail.",
+      },
+      downloadLabel: {
+        es: "Descargar diagrama (PNG)",
+        en: "Download diagram (PNG)",
+      },
+    },
+    author: {
+      name: "Sady Marcela López Ocampo",
+      role: {
+        es: "Fundadora y CEO · QiA Consulting Group",
+        en: "Founder & CEO · QiA Consulting Group",
+      },
+      linkedin: "https://www.linkedin.com/in/sady-marcela-lopez-ocampo-609bb5181/",
+    },
+    sections: {
+      es: [
+        {
+          paragraphs: [
+            "Tener veinte carpetas en Drive llenas de archivos PDF no equivale a tener trazabilidad sanitaria. En importadores y comercializadores de dispositivos médicos en Colombia, el Artículo 63 del Decreto 4725 de 2005 exige documentar como mínimo el nombre comercial del producto, el modelo, la serie o el número de lote, la fecha de adquisición, la fecha de envío o suministro y la identificación del primer cliente. A su vez, el numeral 7 de la Resolución 4002 de 2007 autoriza llevar la documentación en sistemas automatizados únicamente cuando solo personas autorizadas ingresan o modifican datos, existe registro de modificaciones y supresiones, y el acceso permanece restringido mediante código u otro medio de seguridad.",
+          ],
+        },
+        {
+          heading: "Por qué fallan las reglas rígidas y los chats de IA aislados",
+          paragraphs: [
+            "En la operación cotidiana de una bodega certificada en CCAA, la trazabilidad se construye a partir de soportes heterogéneos: packing lists, registros VUCE, declaraciones DIAN, certificados de análisis, actas de inspección de recepción y facturas de venta con serial. Una automatización basada en plantillas fijas se rompe en cuanto un proveedor cambia el diseño de su factura. En el extremo opuesto, subir archivos a un chat de IA generativa para que revise un expediente introduce riesgo probabilístico: un modelo libre puede omitir un folio crítico o confundir dígitos de un lote sin levantar alertas.",
+          ],
+        },
+        {
+          heading: "Las cuatro capas de una arquitectura híbrida regulada",
+          subheading: "Capa 1: Ingesta documental con OCR y Structured Outputs",
+          paragraphs: [
+            "La inteligencia artificial aporta valor real donde existe variabilidad visual, no donde se toman decisiones normativas binarias. En la primera capa, un motor de OCR combinado con Structured Outputs lee PDFs escaneados y extrae cada dato obligatorio en un esquema JSON estrictamente tipado mediante Pydantic. Fechas, lotes, seriales, cantidades y referencias quedan estructurados desde la entrada sin depender de la maquetación del proveedor.",
+          ],
+        },
+        {
+          subheading: "Capa 2: Motor determinista para cruce binario de datos",
+          paragraphs: [
+            "Una vez tipados los campos, la validación abandona el terreno probabilístico y pasa a código determinista. Reglas explícitas verifican que el lote y la cantidad declarados en importación coincidan con el acta de inspección y con los seriales facturados al primer cliente. Si aparece una discrepancia o falta un soporte exigido por el Artículo 63, el pipeline detiene el avance de forma determinista y sin alucinaciones.",
+          ],
+        },
+        {
+          subheading: "Capa 3: Compuertas Human-in-the-Loop con checkpointing",
+          paragraphs: [
+            "La Resolución 4002 de 2007 mantiene al Director Técnico como responsable sanitario de la trazabilidad y la liberación ante el INVIMA. Por eso el flujo automatizado nunca sustituye su criterio legal. El pipeline coteja folios y se suspende mediante checkpointing en una compuerta Human-in-the-Loop, esperando a que el Director Técnico revise las alertas, verifique las evidencias y apruebe expresamente el paso de cuarentena a producto liberado.",
+          ],
+        },
+        {
+          subheading: "Capa 4: Observabilidad OpenTelemetry y Evals como Audit Trail",
+          paragraphs: [
+            "Para cumplir el numeral 7 de la Resolución 4002 de 2007 y alinear el flujo con ISO/IEC 42001, cada ejecución se instrumenta con trazas de OpenTelemetry que registran trace_id, usuario autorizado, versión exacta de las reglas aplicadas y marca de tiempo de cada cambio. Complementar esa telemetría con Evals sobre golden datasets evita regresiones silenciosas y convierte la observabilidad técnica en un audit trail listo para inspección.",
+            "En QiA Consulting Group integramos rigor normativo INVIMA e ISO 13485 con pipelines híbridos, tipados y auditables para transformar la trazabilidad en control operativo verificable. Agende un diagnóstico técnico para su operación en https://qiacg.net/contacto",
+          ],
+        },
+      ],
+      en: [
+        {
+          paragraphs: [
+            "Keeping twenty cloud folders filled with PDF files does not constitute regulatory traceability. For medical device importers and distributors operating in Colombia, Article 63 of Decree 4725 of 2005 requires documenting at minimum the commercial product name, model, serial or lot number, acquisition date, shipment or supply date, and identification of the first customer. In parallel, Section 7 of Resolution 4002 of 2007 allows organizations to maintain computerized records only when data entry and modification are restricted to authorized personnel, every change or deletion is logged, and system access is protected through credentials or equivalent security controls.",
+          ],
+        },
+        {
+          heading: "Why rigid scripts and standalone AI chats fail inspections",
+          paragraphs: [
+            "Daily CCAA warehouse operations depend on heterogeneous records coming from multiple external parties: supplier packing lists, VUCE import permits, DIAN customs declarations, quality certificates, receiving inspection records, and sales invoices carrying serial numbers. Hardcoded template rules break the moment a supplier alters a document layout. At the opposite extreme, uploading folders into a general-purpose AI chat introduces probabilistic failure: an unconstrained language model can overlook a missing folio or misread a serial digit without triggering a hard stop.",
+          ],
+        },
+        {
+          heading: "Four layers of a regulated hybrid AI architecture",
+          subheading: "Layer 1: Document ingestion with OCR and Structured Outputs",
+          paragraphs: [
+            "Artificial intelligence delivers measurable reliability when handling layout variability rather than executing binary compliance checks. In the first layer, OCR paired with Structured Outputs parses scanned PDFs and maps mandatory fields into a strictly typed Pydantic JSON schema. Product references, lots, serial numbers, quantities, and dates become structured records immediately regardless of vendor formatting.",
+          ],
+        },
+        {
+          subheading: "Layer 2: Deterministic validation engine for binary cross-checks",
+          paragraphs: [
+            "Once extracted data passes schema validation, verification moves completely out of probabilistic models into deterministic code. Explicit programmatic rules cross-check imported lots and quantities against receiving inspection records and outgoing customer invoices. Whenever a serial mismatch or missing Article 63 attribute occurs, the pipeline halts execution predictably without hallucinations.",
+          ],
+        },
+        {
+          subheading: "Layer 3: Human-in-the-Loop gates with stateful checkpointing",
+          paragraphs: [
+            "Under Resolution 4002 of 2007, the Technical Director remains legally accountable before INVIMA for product traceability and batch release. Automation therefore supports rather than replaces technical authority. After automated cross-checks complete, the workflow pauses through persistent checkpointing at a Human-in-the-Loop gate until the Technical Director reviews flagged exceptions and formally authorizes the status transition from quarantine to released inventory.",
+          ],
+        },
+        {
+          subheading: "Layer 4: OpenTelemetry observability and Evals as an Audit Trail",
+          paragraphs: [
+            "To satisfy Section 7 of Resolution 4002 of 2007 and align AI governance with ISO/IEC 42001, every pipeline execution emits OpenTelemetry traces capturing trace_id, authorized actor identity, rule version, and exact timestamps for modifications. Pairing that telemetry with automated Evals over curated golden datasets prevents silent accuracy regressions and turns engineering observability into an inspection-ready audit trail.",
+            "At QiA Consulting Group, we combine INVIMA and ISO 13485 regulatory judgment with typed, auditable hybrid pipelines to turn traceability into continuous audit readiness. Schedule a technical diagnostic session for your operation at https://qiacg.net/contacto",
+          ],
+        },
+      ],
+    },
+    paragraphs: {
+      es: [
+        "Tener veinte carpetas en Drive llenas de archivos PDF no equivale a tener trazabilidad sanitaria. En importadores y comercializadores de dispositivos médicos en Colombia, el Artículo 63 del Decreto 4725 de 2005 exige documentar como mínimo el nombre comercial del producto, el modelo, la serie o el número de lote, la fecha de adquisición, la fecha de envío o suministro y la identificación del primer cliente. A su vez, el numeral 7 de la Resolución 4002 de 2007 autoriza llevar la documentación en sistemas automatizados únicamente cuando solo personas autorizadas ingresan o modifican datos, existe registro de modificaciones y supresiones, y el acceso permanece restringido mediante código u otro medio de seguridad.",
+        "En la operación cotidiana de una bodega certificada en CCAA, la trazabilidad se construye a partir de soportes heterogéneos: packing lists, registros VUCE, declaraciones DIAN, certificados de análisis, actas de inspección de recepción y facturas de venta con serial. Una automatización basada en plantillas fijas se rompe en cuanto un proveedor cambia el diseño de su factura. En el extremo opuesto, subir archivos a un chat de IA generativa para que revise un expediente introduce riesgo probabilístico: un modelo libre puede omitir un folio crítico o confundir dígitos de un lote sin levantar alertas.",
+        "La inteligencia artificial aporta valor real donde existe variabilidad visual, no donde se toman decisiones normativas binarias. En la primera capa, un motor de OCR combinado con Structured Outputs lee PDFs escaneados y extrae cada dato obligatorio en un esquema JSON estrictamente tipado mediante Pydantic. Fechas, lotes, seriales, cantidades y referencias quedan estructurados desde la entrada sin depender de la maquetación del proveedor.",
+        "Una vez tipados los campos, la validación abandona el terreno probabilístico y pasa a código determinista. Reglas explícitas verifican que el lote y la cantidad declarados en importación coincidan con el acta de inspección y con los seriales facturados al primer cliente. Si aparece una discrepancia o falta un soporte exigido por el Artículo 63, el pipeline detiene el avance de forma determinista y sin alucinaciones.",
+        "La Resolución 4002 de 2007 mantiene al Director Técnico como responsable sanitario de la trazabilidad y la liberación ante el INVIMA. Por eso el flujo automatizado nunca sustituye su criterio legal. El pipeline coteja folios y se suspende mediante checkpointing en una compuerta Human-in-the-Loop, esperando a que el Director Técnico revise las alertas, verifique las evidencias y apruebe expresamente el paso de cuarentena a producto liberado.",
+        "Para cumplir el numeral 7 de la Resolución 4002 de 2007 y alinear el flujo con ISO/IEC 42001, cada ejecución se instrumenta con trazas de OpenTelemetry que registran trace_id, usuario autorizado, versión exacta de las reglas aplicadas y marca de tiempo de cada cambio. Complementar esa telemetría con Evals sobre golden datasets evita regresiones silenciosas y convierte la observabilidad técnica en un audit trail listo para inspección.",
+        "En QiA Consulting Group integramos rigor normativo INVIMA e ISO 13485 con pipelines híbridos, tipados y auditables para transformar la trazabilidad en control operativo verificable. Agende un diagnóstico técnico para su operación en https://qiacg.net/contacto",
+      ],
+      en: [
+        "Keeping twenty cloud folders filled with PDF files does not constitute regulatory traceability. For medical device importers and distributors operating in Colombia, Article 63 of Decree 4725 of 2005 requires documenting at minimum the commercial product name, model, serial or lot number, acquisition date, shipment or supply date, and identification of the first customer. In parallel, Section 7 of Resolution 4002 of 2007 allows organizations to maintain computerized records only when data entry and modification are restricted to authorized personnel, every change or deletion is logged, and system access is protected through credentials or equivalent security controls.",
+        "Daily CCAA warehouse operations depend on heterogeneous records coming from multiple external parties: supplier packing lists, VUCE import permits, DIAN customs declarations, quality certificates, receiving inspection records, and sales invoices carrying serial numbers. Hardcoded template rules break the moment a supplier alters a document layout. At the opposite extreme, uploading folders into a general-purpose AI chat introduces probabilistic failure: an unconstrained language model can overlook a missing folio or misread a serial digit without triggering a hard stop.",
+        "Artificial intelligence delivers measurable reliability when handling layout variability rather than executing binary compliance checks. In the first layer, OCR paired with Structured Outputs parses scanned PDFs and maps mandatory fields into a strictly typed Pydantic JSON schema. Product references, lots, serial numbers, quantities, and dates become structured records immediately regardless of vendor formatting.",
+        "Once extracted data passes schema validation, verification moves completely out of probabilistic models into deterministic code. Explicit programmatic rules cross-check imported lots and quantities against receiving inspection records and outgoing customer invoices. Whenever a serial mismatch or missing Article 63 attribute occurs, the pipeline halts execution predictably without hallucinations.",
+        "Under Resolution 4002 of 2007, the Technical Director remains legally accountable before INVIMA for product traceability and batch release. Automation therefore supports rather than replaces technical authority. After automated cross-checks complete, the workflow pauses through persistent checkpointing at a Human-in-the-Loop gate until the Technical Director reviews flagged exceptions and formally authorizes the status transition from quarantine to released inventory.",
+        "To satisfy Section 7 of Resolution 4002 of 2007 and align AI governance with ISO/IEC 42001, every pipeline execution emits OpenTelemetry traces capturing trace_id, authorized actor identity, rule version, and exact timestamps for modifications. Pairing that telemetry with automated Evals over curated golden datasets prevents silent accuracy regressions and turns engineering observability into an inspection-ready audit trail.",
+        "At QiA Consulting Group, we combine INVIMA and ISO 13485 regulatory judgment with typed, auditable hybrid pipelines to turn traceability into continuous audit readiness. Schedule a technical diagnostic session for your operation at https://qiacg.net/contacto",
+      ],
+    },
+    cta: {
+      heading: {
+        es: "Estructure su trazabilidad INVIMA con automatización auditable.",
+        en: "Structure your INVIMA traceability with auditable automation.",
+      },
+      body: {
+        es: "En QiA Consulting Group integramos rigor normativo INVIMA e ISO 13485 con pipelines híbridos, tipados y auditables para transformar la trazabilidad en control operativo verificable. Agende un diagnóstico técnico para su operación.",
+        en: "At QiA Consulting Group, we combine INVIMA and ISO 13485 regulatory judgment with typed, auditable hybrid pipelines to turn traceability into continuous audit readiness. Schedule a technical diagnostic session for your operation.",
+      },
+    },
+  },
   {
     slug: "reporte-anual-tecnologia-controlada-invima-2027",
     publishedAt: "2026-12-10",

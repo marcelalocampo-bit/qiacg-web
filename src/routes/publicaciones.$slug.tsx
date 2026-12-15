@@ -189,6 +189,11 @@ function PublicationDetailPage() {
                           {section.heading}
                         </h2>
                       )}
+                      {section.subheading && (
+                        <h3 className="font-display text-xl md:text-2xl text-gold-soft leading-snug pt-2">
+                          {section.subheading}
+                        </h3>
+                      )}
                       {section.paragraphs.map((paragraph, pIdx) => (
                         <p key={pIdx}>{paragraph}</p>
                       ))}
@@ -196,6 +201,51 @@ function PublicationDetailPage() {
                   ))
                 : post.paragraphs[lang].map((paragraph, idx) => <p key={idx}>{paragraph}</p>)}
             </div>
+
+            {post.diagramImage && (
+              <Reveal delay={80} className="mt-14">
+                <div className="rounded-2xl border border-gold/35 bg-navy p-6 md:p-8 space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.22em] text-gold">
+                        {t("Diagrama técnico", "Technical diagram")}
+                      </p>
+                      <h2 className="mt-2 font-display text-2xl text-cream">
+                        {post.diagramImage.title[lang]}
+                      </h2>
+                      <p className="mt-2 text-sm text-muted-foreground max-w-xl">
+                        {post.diagramImage.description[lang]}
+                      </p>
+                    </div>
+                    <a
+                      href={post.diagramImage.src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download={post.diagramImage.downloadFilename ?? "diagrama-tecnico-qia.png"}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-gold px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-gold hover:opacity-95 transition shrink-0"
+                    >
+                      <FileDown size={16} />
+                      {post.diagramImage.downloadLabel[lang]}
+                    </a>
+                  </div>
+                  <figure className="overflow-hidden rounded-xl border border-border/60 bg-navy-deep/80">
+                    <a
+                      href={post.diagramImage.src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block"
+                    >
+                      <img
+                        src={post.diagramImage.src}
+                        alt={post.diagramImage.alt[lang]}
+                        loading="lazy"
+                        className="w-full h-auto"
+                      />
+                    </a>
+                  </figure>
+                </div>
+              </Reveal>
+            )}
 
             {post.pdfGuide && (
               <Reveal delay={80} className="mt-14">

@@ -79,8 +79,8 @@ function ContactPage() {
             style={{ animationDelay: "200ms" }}
           >
             {t(
-              "Escríbanos para agendar una reunión de diagnóstico, solicitar una propuesta técnico-económica o resolver consultas puntuales sobre INVIMA, ISO o Dirección Técnica Asistida.",
-              "Write to schedule a technical assessment meeting, request a proposal, or resolve specific inquiries on INVIMA, ISO standards, or Assisted Technical Direction.",
+              "Escríbanos para agendar una reunión de diagnóstico, solicitar una propuesta técnico-económica o resolver consultas puntuales sobre INVIMA, ISO, automatización de procesos o Dirección Técnica Asistida.",
+              "Write to schedule a technical assessment meeting, request a proposal, or resolve specific inquiries on INVIMA, ISO standards, process automation, or Assisted Technical Direction.",
             )}
           </p>
         </div>
@@ -148,6 +148,7 @@ function ContactPage() {
                   t("Recertificación CCAA", "CCAA Recertification"),
                   "ISO 9001 / 13485 / 27001 / 42001",
                   t("Dirección Técnica Asistida", "Assisted Technical Direction"),
+                  t("Automatización de Procesos", "Process Automation"),
                   t("Otro", "Other"),
                 ]}
               />
